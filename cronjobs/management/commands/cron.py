@@ -25,9 +25,12 @@ class Command(BaseCommand):
             try:
                 __import__('%s.cron' % app)
             except ImportError as e:
-                log.error("Could not import %s.cron rules as itself"
-                          "raised an error: %s" % (app, e))
-                          
+                if not e.message.endswith('cron'):
+                    error = "Could not import %s.cron rules as itself "\
+                            "raised an error: %s" % (app, e)
+                    log.error(error)
+                    print "Error: ", error
+                pass
 
         registered = cronjobs.registered
 
