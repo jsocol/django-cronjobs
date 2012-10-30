@@ -25,6 +25,8 @@ class Command(BaseCommand):
             try:
                 __import__('%s.cron' % app)
             except ImportError as e:
+                # log explicit message if the existing
+                # cron module import raised an error.
                 if not e.message.endswith('cron'):
                     error = "Could not import %s.cron rules as itself "\
                             "raised an error: %s" % (app, e)
