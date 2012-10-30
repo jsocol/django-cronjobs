@@ -24,8 +24,10 @@ class Command(BaseCommand):
         for app in settings.INSTALLED_APPS:
             try:
                 __import__('%s.cron' % app)
-            except ImportError:
-                pass
+            except ImportError as e:
+                log.error("Could not import %s.cron rules as itself"
+                          "raised an error: %s" % (app, e))
+                          
 
         registered = cronjobs.registered
 
